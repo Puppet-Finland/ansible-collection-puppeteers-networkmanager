@@ -1,0 +1,11 @@
+---
+- name: Validate parameters
+  ansible.builtin.assert:
+    that:
+      - puppeteers_networkmanager_absent_connections is not string and puppeteers_networkmanager_absent_connections is not mapping and puppeteers_networkmanager_absent_connections is iterable
+
+- name: Remove NetworkManager system connection
+  ansible.builtin.file:
+    path: "/etc/NetworkManager/system-connections/{{ item }}.nmconnection"
+    state: absent
+  loop: "{{ puppeteers_networkmanager_absent_connections }}"

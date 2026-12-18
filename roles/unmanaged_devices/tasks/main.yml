@@ -1,0 +1,14 @@
+---
+- name: Validate parameters
+  ansible.builtin.assert:
+    that:
+      - puppeteers_networkmanager_unmanaged_devices is string
+
+- name: Configure unmanaged devices
+  ansible.builtin.template:
+    src: 90-unmanaged-devices.conf.j2
+    dest: /etc/NetworkManager/conf.d/90-unmanaged-devices.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart NetworkManager
